@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | musaca様 オンライン業務アシスタント体制構築</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F3EC;
+    --paper:#FBF9F5;
+    --ink:#232326;
+    --orange:#E8703A;
+    --amber:#C98A3E;
+    --teal:#3C6E6B;
+    --line:#CFC6B8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.85;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.disp{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:0.01em;
+  }
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.08em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- クロップマーク装飾 ---------- */
+  .crop{
+    position:relative;
+  }
+  .crop::before, .crop::after,
+  .crop .cm2::before, .crop .cm2::after{
+    content:"";
+    position:absolute;
+    width:22px; height:22px;
+    border:2px solid var(--orange);
+  }
+  .crop::before{ top:-10px; left:-10px; border-right:none; border-bottom:none; }
+  .crop::after{ bottom:-10px; right:-10px; border-left:none; border-top:none; }
+  .crop .cm2::before{ top:-10px; right:-10px; border-left:none; border-bottom:none; }
+  .crop .cm2::after{ bottom:-10px; left:-10px; border-right:none; border-top:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:
+      repeating-linear-gradient(90deg, rgba(35,35,38,0.05) 0 2px, transparent 2px 64px),
+      linear-gradient(160deg, #2A2A2D 0%, #232326 55%, #1C1C1E 100%);
+    color:var(--paper);
+    display:flex;
+    align-items:center;
+    padding:120px 0 80px;
+  }
+  .hero-inner{
+    width:100%;
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr;
+    gap:48px;
+    align-items:center;
+  }
+  .kairos-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:0.78rem;
+    padding:8px 16px;
+    border:1px solid rgba(255,255,255,0.3);
+    border-radius:40px;
+    margin-bottom:28px;
+    color:#E8D9C2;
+  }
+  .kairos-tag span.dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--orange);
+    display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(2rem, 4.6vw, 3.4rem);
+    font-weight:700;
+    line-height:1.4;
+    margin-bottom:24px;
+  }
+  .hero h1 .hl{
+    color:var(--orange);
+  }
+  .hero p.lead{
+    font-size:1.02rem;
+    color:#D8D3C8;
+    max-width:520px;
+  }
+  .hero-client{
+    margin-top:36px;
+    font-size:0.85rem;
+    color:#9B968C;
+  }
+  .hero-visual{
+    position:relative;
+    height:380px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .frame-stack{
+    position:relative;
+    width:260px;
+    height:320px;
+  }
+  .layer{
+    position:absolute;
+    width:200px;
+    height:260px;
+    border-radius:4px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.45);
+  }
+  .layer.l1{
+    background:linear-gradient(135deg,#3C6E6B,#28504D);
+    top:50px; left:50px;
+    transform:rotate(-9deg);
+  }
+  .layer.l2{
+    background:linear-gradient(135deg,#C98A3E,#A96E28);
+    top:25px; left:15px;
+    transform:rotate(5deg);
+  }
+  .layer.l3{
+    background:
+      linear-gradient(0deg, rgba(0,0,0,0.18), rgba(0,0,0,0.18)),
+      linear-gradient(150deg,#E8703A,#B6531F);
+    top:0; left:35px;
+    transform:rotate(-3deg);
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:16px;
+    color:#fff;
+  }
+  .layer.l3 .txt-bar{
+    height:9px;
+    background:rgba(255,255,255,0.85);
+    border-radius:2px;
+    margin-bottom:8px;
+    width:70%;
+  }
+  .layer.l3 .txt-bar.short{ width:40%; }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{
+    padding:100px 0;
+    position:relative;
+  }
+  .eyebrow{
+    font-size:0.78rem;
+    color:var(--teal);
+    font-weight:600;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px; height:2px;
+    background:var(--orange);
+    display:inline-block;
+  }
+  .sec-title{
+    font-size:clamp(1.5rem,3vw,2.2rem);
+    font-weight:700;
+    margin-bottom:28px;
+  }
+
+  /* ---------- UNDERSTANDING ---------- */
+  .understand{
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .understand-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .quote-block{
+    background:#FFFFFF;
+    border-left:4px solid var(--orange);
+    padding:28px 28px;
+    font-size:1.0rem;
+    color:#3F3C38;
+    box-shadow:0 10px 30px rgba(35,35,38,0.05);
+  }
+  .obs-list{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .obs-item{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    font-size:0.95rem;
+  }
+  .obs-num{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    color:var(--amber);
+    font-size:1rem;
+    flex:0 0 auto;
+  }
+
+  /* ---------- VALUE CARDS ---------- */
+  .value{
+    background:
+      radial-gradient(circle at 85% 10%, rgba(232,112,58,0.08), transparent 45%),
+      var(--cream);
+  }
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:28px;
+  }
+  .vcard{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:32px 26px;
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .vcard:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 40px rgba(35,35,38,0.1);
+  }
+  .vcard .vnum{
+    position:absolute;
+    top:18px; right:22px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    color:var(--line);
+  }
+  .vcard .vicon{
+    width:46px; height:46px;
+    border-radius:50%;
+    margin-bottom:20px;
+    background:linear-gradient(135deg, var(--teal), #244A48);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff;
+    font-family:'Space Grotesk';
+    font-weight:700;
+  }
+  .vcard h3{
+    font-size:1.05rem;
+    margin-bottom:12px;
+    font-weight:600;
+  }
+  .vcard p{
+    font-size:0.88rem;
+    color:#55524B;
+  }
+  .vcard.wide{
+    grid-column:span 1;
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .process .eyebrow{ color:var(--amber); }
+  .process .eyebrow::before{ background:var(--teal); }
+  .timeline{
+    position:relative;
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    top:19px; left:0; right:0;
+    height:2px;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0 10px, transparent 10px 18px);
+  }
+  .tstep{
+    position:relative;
+    padding-top:50px;
+  }
+  .tstep .tdot{
+    position:absolute;
+    top:0; left:0;
+    width:40px; height:40px;
+    border-radius:50%;
+    background:var(--orange);
+    color:#fff;
+    font-family:'Space Grotesk';
+    font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.95rem;
+  }
+  .tstep h4{
+    font-size:1rem;
+    margin-bottom:10px;
+    color:#EFE7D8;
+  }
+  .tstep p{
+    font-size:0.85rem;
+    color:#B6B1A6;
+  }
+  .tstep .tperiod{
+    display:inline-block;
+    margin-top:12px;
+    font-size:0.72rem;
+    color:var(--amber);
+    font-family:'JetBrains Mono';
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    background:
+      linear-gradient(135deg, #E8703A 0%, #C98A3E 100%);
+    color:#2A1C0F;
+    text-align:center;
+    padding:110px 0;
+  }
+  .closing h2{
+    font-size:clamp(1.6rem,3.6vw,2.4rem);
+    margin-bottom:20px;
+  }
+  .closing p{
+    max-width:560px;
+    margin:0 auto 40px;
+    color:#3A2612;
+    font-size:0.98rem;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--ink);
+    color:#fff;
+    padding:18px 44px;
+    font-weight:600;
+    font-size:0.95rem;
+    border-radius:4px;
+    box-shadow:0 14px 30px rgba(0,0,0,0.25);
+    transition:transform .2s ease;
+  }
+  .cta-btn:hover{ transform:translateY(-3px); }
+  .closing-sub{
+    margin-top:28px;
+    font-size:0.78rem;
+    color:#5A3A1C;
+  }
+
+  footer{
+    background:var(--ink);
+    color:#7B766B;
+    text-align:center;
+    padding:28px 0;
+    font-size:0.75rem;
+  }
+
+  @media(max-width:860px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .hero-visual{ height:300px; order:-1; }
+    .understand-grid{ grid-template-columns:1fr; }
+    .value-grid{ grid-template-columns:1fr 1fr; }
+    .timeline{ grid-template-columns:1fr 1fr; row-gap:50px; }
+    .timeline::before{ display:none; }
+  }
+  @media(max-width:560px){
+    .value-grid{ grid-template-columns:1fr; }
+    .timeline{ grid-template-columns:1fr; }
+    section{ padding:72px 0; }
+    .hero{ padding:100px 0 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="kairos-tag"><span class="dot"></span>Kairos からのご提案 / Web制作・システム開発チーム</div>
+      <h1>一枚の画像を整える手間を、<br><span class="hl">仕組み</span>に変える。</h1>
+      <p class="lead">musaca様が募集されている「画像編集＋データ整理」の在宅アシスタント業務。私たちKairosは、この業務そのものを支える土台づくり――テンプレート・運用フロー・進捗管理を、ご予算の範囲内でご提案します。</p>
+      <div class="hero-client">For musaca ／ 写真素材を扱うオンライン業務アシスタント募集 への提案</div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame-stack">
+        <div class="layer l1"></div>
+        <div class="layer l2"></div>
+        <div class="layer l3">
+          <div class="txt-bar"></div>
+          <div class="txt-bar short"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNDERSTANDING -->
+<section class="understand">
+  <div class="wrap">
+    <div class="eyebrow">UNDERSTANDING</div>
+    <h2 class="sec-title">募集文を拝見して、感じたこと</h2>
+    <div class="understand-grid">
+      <div class="quote-block crop">
+        <div class="cm2"></div>
+        「一から複雑なデザインを制作するのではなく、既存の画像を見やすく整える」――この一文に、musaca様が大切にされている姿勢を感じました。派手さより、正確さと積み重ね。Canvaでの文字入れ、サイズ調整、商品情報の確認。一つひとつは小さくても、積み重なると量も種類も多くなる業務だと思います。
+      </div>
+      <div class="obs-list">
+        <div class="obs-item">
+          <div class="obs-num">01</div>
+          <div>画像編集とデータ入力が同時並行で発生し、フォーマットのブレが起きやすい業務構造。</div>
+        </div>
+        <div class="obs-item">
+          <div class="obs-num">02</div>
+          <div>専門スキル不要を前提にしているからこそ、誰が作業しても同じ仕上がりになる「型」が必要。</div>
+        </div>
+        <div class="obs-item">
+          <div class="obs-num">03</div>
+          <div>完全在宅・非同期の働き方だからこそ、進捗や確認漏れが見えにくくなるリスクがある。</div>
+        </div>
+        <div class="obs-item">
+          <div class="obs-num">04</div>
+          <div>月額3〜5万円の体制だからこそ、ツール投資は最小限で、運用の工夫で質を上げる必要がある。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="value">
+  <div class="wrap">
+    <div class="eyebrow">WHAT KAIROS CAN DO</div>
+    <h2 class="sec-title">Kairosがご提供できること</h2>
+    <div class="value-grid">
+      <div class="vcard">
+        <div class="vnum">V-01</div>
+        <div class="vicon">T</div>
+        <h3>Canvaテンプレート設計</h3>
+        <p>文字入れ・サイズ・明るさの基準をテンプレート化し、誰が作業しても同じ品質に揃う仕組みを構築します。</p>
+      </div>
+      <div class="vcard">
+        <div class="vnum">V-02</div>
+        <div class="vicon">F</div>
+        <h3>指定フォーマット整備</h3>
+        <p>商品情報・掲載データ入力のフォーマットを整理し、入力ミスやチェック漏れを防ぐシートを設計します。</p>
+      </div>
+      <div class="vcard">
+        <div class="vnum">V-03</div>
+        <div class="vicon">P</div>
+        <h3>進捗の見える化</h3>
+        <p>在宅・非同期の作業でも、誰が何をどこまで終えたかが一目でわかる簡易ダッシュボードをご用意します。</p>
+      </div>
+      <div class="vcard">
+        <div class="vnum">V-04</div>
+        <div class="vicon">M</div>
+        <h3>作業手順マニュアル</h3>
+        <p>画像編集が初めての方にも伝わる手順書・チェックリストを作成し、教育コストを下げます。</p>
+      </div>
+      <div class="vcard">
+        <div class="vnum">V-05</div>
+        <div class="vicon">S</div>
+        <h3>小さく始める運用支援</h3>
+        <p>ご予算に合わせ、必要な部分だけを選んで導入可能。まずは1つのテンプレートからでも始められます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="wrap">
+    <div class="eyebrow">HOW WE WORK</div>
+    <h2 class="sec-title">進め方のイメージ</h2>
+    <div class="timeline">
+      <div class="tstep">
+        <div class="tdot">1</div>
+        <h4>ヒアリング</h4>
+        <p>現在の画像点数・フォーマット・よくある修正内容を伺います。</p>
+        <span class="tperiod">〜3日</span>
+      </div>
+      <div class="tstep">
+        <div class="tdot">2</div>
+        <h4>テンプレート設計</h4>
+        <p>Canvaテンプレートと入力フォーマットの初版を作成します。</p>
+        <span class="tperiod">〜1週間</span>
+      </div>
+      <div class="tstep">
+        <div class="tdot">3</div>
+        <h4>試験運用</h4>
+        <p>実際の素材でテストし、修正点を反映して調整します。</p>
+        <span class="tperiod">〜1週間</span>
+      </div>
+      <div class="tstep">
+        <div class="tdot">4</div>
+        <h4>運用開始</h4>
+        <p>マニュアルと進捗シートを納品し、必要に応じて軽微な改善を継続サポート。</p>
+        <span class="tperiod">継続</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="wrap">
+    <h2>まずは、今の運用を少しだけお聞かせください。</h2>
+    <p>いきなり大きな仕組みを導入する必要はありません。musaca様の現在の運用に寄り添いながら、できるところから一緒に整えていきます。ご質問だけでもお気軽にどうぞ。</p>
+    <a href="#" class="cta-btn">Kairosに相談してみる</a>
+    <div class="closing-sub">Kairos — Web制作・システム開発チーム</div>
+  </div>
+</section>
+
+<footer>
+  © Kairos. This is a proposal page prepared for musaca.
+</footer>
+
+</body>
+</html>
